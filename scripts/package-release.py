@@ -125,18 +125,14 @@ def main() -> None:
 
     drive_folder_id = drive_map.get("folder_id", "")
 
-    def pkg_entry(key: str, path: Path, gh_fallback: str) -> dict:
+    def pkg_entry(key: str, path: Path, gh_release_url: str) -> dict:
         fid = drive_map.get(key, "")
-        dl_url = (
-            f"https://drive.usercontent.google.com/download?id={fid}&export=download&confirm=t"
-            if fid
-            else gh_fallback
-        )
         return {
             "name": path.name,
             "fileId": fid,
-            "url": dl_url,
-            "githubUrl": gh_fallback,
+            "url": gh_release_url,
+            "githubUrl": gh_release_url,
+            "driveDownloadUrl": f"https://drive.usercontent.google.com/download?id={fid}&export=download&confirm=t" if fid else "",
             "driveViewUrl": f"https://drive.google.com/file/d/{fid}/view" if fid else "",
             "sizeBytes": path.stat().st_size,
             "sha256": sha256_file(path),
@@ -157,17 +153,17 @@ def main() -> None:
             "macos-bundle": pkg_entry(
                 "macos-bundle",
                 tar_path,
-                "https://github.com/ZhifuXue/SHADOWMIND/archive/refs/heads/main.tar.gz",
+                f"https://github.com/ZhifuXue/SHADOWMIND/releases/download/v{VERSION}/SHADOWMIND-{VERSION}-macOS.tar.gz",
             ),
             "skill-pack": pkg_entry(
                 "skill-pack",
                 skill_zip,
-                "https://github.com/ZhifuXue/SHADOWMIND/archive/refs/heads/main.zip",
+                f"https://github.com/ZhifuXue/SHADOWMIND/releases/download/v{VERSION}/SHADOWMIND-SkillPack-{VERSION}.zip",
             ),
             "macos-installer-script": pkg_entry(
                 "macos-installer-script",
                 cmd_dst,
-                "https://raw.githubusercontent.com/ZhifuXue/SHADOWMIND/main/scripts/Install-macOS.command",
+                f"https://github.com/ZhifuXue/SHADOWMIND/releases/download/v{VERSION}/Install-macOS.command",
             ),
         },
     }
