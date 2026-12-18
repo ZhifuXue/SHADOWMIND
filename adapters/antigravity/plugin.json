@@ -1,0 +1,15 @@
+{
+  "name": "shadowmind",
+  "version": "1.0.0",
+  "description": "Ultra-lightweight macOS self-learning work observer, progressive L0-L3 autopilot, daily TODO/briefing steward, and macOS computer-use MCP bridge for Antigravity, JoyCode, and universal AI harnesses.",
+  "author": "ZhifuXue",
+  "license": "MIT",
+  "skills": [
+    "skills/shadowmind/SKILL.md"
+  ],
+  "rules": [
+    "rules/shadowmind.md"
+  ],
+  "mcp": "mcp_config.json",
+  "hooks": "hooks.json"
+}

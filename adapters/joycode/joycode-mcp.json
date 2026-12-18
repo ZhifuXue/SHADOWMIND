@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "shadowmind": {
+      "command": "/usr/bin/env",
+      "args": [
+        "python3",
+        "-m",
+        "shadowmind.mcp_server"
+      ],
+      "env": {
+        "PYTHONPATH": "${HOME}/.shadowmind/app",
+        "SHADOWMIND_HOME": "${HOME}/.shadowmind"
+      }
+    }
+  }
+}

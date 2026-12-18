@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SHADOWMIND — 跨 AI Harness 自学习影脑与 macOS 渐进接管引擎</title>
+  <meta name="description" content="SHADOWMIND 官方安装门户。面向 Antigravity、JoyCode 及任意 MCP AI Harness 的超轻量 (<20MB) macOS 自学习桌面观察器、早晚 TODO 管家与 L0→L3 渐进接管插件。" />
+  <style>
+    :root {
+      --bg: #06080d;
+      --bg-card: rgba(14, 19, 30, 0.76);
+      --bg-card-hover: rgba(19, 26, 41, 0.92);
+      --border: rgba(148, 179, 214, 0.13);
+      --border-hi: rgba(92, 232, 255, 0.36);
+      --text: #eef4fc;
+      --text-sec: #94a6be;
+      --text-dim: #5d708a;
+      --cyan: #5ce8ff;
+      --emerald: #19f0a0;
+      --accent-grad: linear-gradient(135deg, #5ce8ff 0%, #19f0a0 100%);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Cyber-Minimalist Backdrop (consistent with MASTERBRAIN Portal) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(640px 340px at 50% -60px, rgba(92, 232, 255, 0.13), transparent 70%),
+        radial-gradient(520px 300px at 82% 18%, rgba(25, 240, 160, 0.08), transparent 72%);
+      z-index: 0;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px 72px;
+    }
+
+    /* Minimal Top Navigation */
+    .nav {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(148, 179, 214, 0.08);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.14em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--text-sec);
+    }
+
+    .nav-link {
+      padding: 6px 11px;
+      border-radius: 8px;
+      transition: color 0.16s, background 0.16s;
+    }
+    .nav-link:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--cyan);
+      background: rgba(92, 232, 255, 0.08);
+      border: 1px solid rgba(92, 232, 255, 0.24);
+    }
+
+    .dot-live {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 64px 0 46px;
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      margin-top: 18px;
+      font-size: clamp(30px, 4.6vw, 46px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      background: linear-gradient(180deg, #ffffff 30%, #b3c7df 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      margin-top: 16px;
+      font-size: 15.5px;
+      color: var(--text-sec);
+      max-width: 670px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-cta-row {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 48px;
+      padding: 0 26px;
+      border-radius: 11px;
+      border: none;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: #041017;
+      background: var(--accent-grad);
+      box-shadow: 0 10px 30px rgba(25, 240, 160, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.15) inset;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 36px rgba(92, 232, 255, 0.28);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 48px;
+      padding: 0 20px;
+      border-radius: 11px;
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      transition: border-color 0.16s, background 0.16s;
+    }
+    .btn-secondary:hover {
+      border-color: var(--border-hi);
+      background: rgba(92, 232, 255, 0.07);
+    }
+
+    .build-meta-line {
+      margin-top: 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-dim);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+    .build-meta-line span strong {
+      color: var(--text-sec);
+      font-weight: 600;
+    }
+
+    /* Key Metrics Strip */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .metric-box {
+      padding: 15px 16px;
+      border-radius: 12px;
+      background: rgba(12, 17, 27, 0.6);
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .metric-lbl {
+      font-size: 12px;
+      color: var(--text-sec);
+      margin-top: 2px;
+    }
+
+    /* 2x2 Harness & Installer Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      padding: 22px 24px;
+      border-radius: 15px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .card:hover, .card.recommended {
+      border-color: var(--border-hi);
+      background: var(--bg-card-hover);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .os-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .os-sub {
+      font-size: 12.5px;
+      color: var(--text-sec);
+      margin-top: 4px;
+    }
+
+    .rec-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      color: var(--emerald);
+      background: rgba(25, 240, 160, 0.1);
+      border: 1px solid rgba(25, 240, 160, 0.28);
+      white-space: nowrap;
+    }
+
+    .dl-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .dl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(6, 9, 15, 0.65);
+      border: 1px solid rgba(148, 179, 214, 0.12);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .dl-row:hover {
+      border-color: var(--cyan);
+      background: rgba(92, 232, 255, 0.06);
+    }
+
+    .dl-name {
+      font-family: var(--font-mono);
+      font-size: 12.2px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .dl-desc {
+      font-size: 11.5px;
+      color: var(--text-sec);
+    }
+    .dl-btn-pill {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--cyan);
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: rgba(92, 232, 255, 0.1);
+      white-space: nowrap;
+    }
+
+    .mac-cmd-box {
+      margin-top: 2px;
+      border-radius: 10px;
+      background: rgba(5, 8, 14, 0.88);
+      border: 1px solid rgba(92, 232, 255, 0.2);
+      overflow: hidden;
+    }
+    .mac-cmd-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 11px;
+      background: rgba(92, 232, 255, 0.06);
+      border-bottom: 1px solid rgba(148, 179, 214, 0.1);
+      font-size: 11.5px;
+      color: var(--text-sec);
+    }
+    .mac-cmd-copy {
+      border: 1px solid rgba(92, 232, 255, 0.3);
+      background: rgba(92, 232, 255, 0.12);
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .mac-cmd-copy:hover {
+      background: rgba(92, 232, 255, 0.22);
+      border-color: var(--cyan);
+    }
+    .mac-cmd-pre {
+      margin: 0;
+      padding: 9px 11px;
+      font-family: var(--font-mono);
+      font-size: 11.2px;
+      line-height: 1.5;
+      color: #cfe4ff;
+      max-height: 150px;
+      overflow: auto;
+      white-space: pre;
+    }
+
+    /* Channel Pills */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 7px;
+      border: 1px solid rgba(92, 232, 255, 0.22);
+      background: rgba(92, 232, 255, 0.07);
+      color: #cdefff;
+    }
+    .chip.muted {
+      border-color: rgba(148, 179, 214, 0.14);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-dim);
+      text-decoration: line-through;
+    }
+
+    /* Seamless Banner (matching MASTERBRAIN) */
+    .seamless-card {
+      margin-top: 20px;
+      padding: 20px 24px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, rgba(16, 28, 38, 0.8), rgba(11, 20, 29, 0.86));
+      border: 1px solid rgba(25, 240, 160, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .seamless-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--emerald);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .seamless-body {
+      font-size: 13px;
+      color: var(--text-sec);
+    }
+
+    /* Autonomy Ladder Strip */
+    .ladder {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .ladder-step {
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: rgba(10, 15, 24, 0.72);
+      border: 1px solid var(--border);
+    }
+    .ladder-step.active {
+      border-color: rgba(25, 240, 160, 0.36);
+      background: rgba(25, 240, 160, 0.05);
+    }
+    .ladder-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+    .ladder-step.active .ladder-code { color: var(--emerald); }
+    .ladder-name {
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 2px;
+      color: var(--text);
+    }
+    .ladder-desc {
+      font-size: 11.5px;
+      color: var(--text-sec);
+      margin-top: 4px;
+    }
+
+    details.checksums {
+      margin-top: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(10, 14, 22, 0.72);
+      padding: 12px 16px;
+    }
+    details.checksums summary {
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-sec);
+      user-select: none;
+    }
+    .sha-table {
+      width: 100%;
+      margin-top: 12px;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+    .sha-table td {
+      padding: 6px 4px;
+      border-top: 1px solid rgba(148, 179, 214, 0.08);
+      color: var(--text-sec);
+      word-break: break-all;
+    }
+    .sha-table td:first-child {
+      color: var(--text);
+      white-space: nowrap;
+      padding-right: 16px;
+    }
+
+    footer {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(148, 179, 214, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    @media (max-width: 760px) {
+      .metrics, .ladder { grid-template-columns: repeat(2, 1fr); }
+      .grid { grid-template-columns: 1fr; }
+      .nav-links .hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="nav">
+      <a href="./" class="brand">
+        <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-label="SHADOWMIND Logo">
+          <defs>
+            <linearGradient id="sm-g" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#5CE8FF" />
+              <stop offset="100%" stop-color="#19F0A0" />
+            </linearGradient>
+          </defs>
+          <rect x="4" y="4" width="56" height="56" rx="15" fill="#0A101B" stroke="url(#sm-g)" stroke-width="2.4" />
+          <path d="M44 21C44 17.5 38.5 15 32 15C24.5 15 20 18.2 20 22.8C20 27.6 25 29.4 32 31.2C39.2 33 44.5 35 44.5 40.5C44.5 45.8 39 49 31.5 49C24.5 49 19.5 46.2 19.5 42.2" stroke="url(#sm-g)" stroke-width="4.4" stroke-linecap="round" />
+          <circle cx="44" cy="21" r="3" fill="#5CE8FF" />
+          <circle cx="19.5" cy="42.2" r="3" fill="#19F0A0" />
+        </svg>
+        <span>SHADOWMIND</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-link hide-sm" href="https://evergreen-8b.vercel.app/masterbrain" target="_blank" rel="noopener">MASTERBRAIN 生态</a>
+        <a class="nav-link" id="nav-drive-link" href="https://drive.google.com" target="_blank" rel="noopener">云盘镜像库</a>
+        <a class="nav-link" href="https://github.com/ZhifuXue/SHADOWMIND" target="_blank" rel="noopener">GitHub (MIT)</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="badge-pill">
+        <span class="dot-live"></span>
+        <span id="hero-version-pill">SHADOWMIND v1.0.0 · MACOS NATIVE · ANTIGRAVITY &amp; JOYCODE · MIT</span>
+      </div>
+      <h1>跨 AI Harness 自学习影脑<br />与 macOS 渐进接管引擎</h1>
+      <p>
+        静默观察你在 <strong>京Me · IntelliJ IDEA · JoyCode · Chrome · Antigravity</strong> 的日常工作（自动屏蔽微信与闲聊），
+        以极低磁盘（&lt;20MB）与克制 Token 预算持续蒸馏你的真实工作技能；早晚自动梳理待办，为任何缺乏桌面操控能力的 Harness 装上安全可控的 macOS 操控与弹窗确认系统。
+      </p>
+
+      <div class="hero-cta-row">
+        <button id="primary-copy-btn" type="button" class="btn-primary">
+          <span id="primary-copy-label">⚡ 一键复制 macOS 免隔离直装命令</span>
+        </button>
+        <a id="hero-bundle-btn" class="btn-secondary" href="https://github.com/ZhifuXue/SHADOWMIND/archive/refs/heads/main.tar.gz">
+          ⬇ 下载完整包 (.tar.gz)
+        </a>
+        <a class="btn-secondary" href="https://github.com/ZhifuXue/SHADOWMIND" target="_blank" rel="noopener">
+          源码与 SKILL.md →
+        </a>
+      </div>
+
+      <div class="build-meta-line">
+        <span>版本: <strong id="meta-version">v1.0.0</strong></span>
+        <span>构建时间: <strong id="meta-build-time">同步加载中...</strong></span>
+        <span>适配架构: <strong>macOS Apple Silicon &amp; Intel · 零第三方依赖</strong></span>
+      </div>
+    </section>
+
+    <section class="metrics">
+      <div class="metric-box">
+        <div class="metric-val">&lt; 20 MB</div>
+        <div class="metric-lbl">本地 SQLite FTS5 硬上限，零截图囤积自动裁剪</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">&lt; 1% CPU</div>
+        <div class="metric-lbl">launchd 最低优先级后台静默运行，零焦点干扰</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">20 工具 MCP</div>
+        <div class="metric-lbl">无障碍 UI 树优先 + 原生鼠标键盘操控，严控 Token</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">L0 → L3</div>
+        <div class="metric-lbl">早晚报 + 重要节点弹窗确认，信任积累后逐步接管</div>
+      </div>
+    </section>
+
+    <section class="grid" id="downloads">
+      <!-- Card 1: macOS 1-Line Install -->
+      <div class="card recommended" id="card-macos">
+        <div class="card-top">
+          <div>
+            <div class="os-title">macOS 一键直装（M1–M4 &amp; Intel）</div>
+            <div class="os-sub">零 sudo · 自动编译原生 Swift 桥接 · 覆盖升级 100% 保留记忆与技能</div>
+          </div>
+          <span class="rec-tag">主推方案</span>
+        </div>
+        <div class="dl-actions">
+          <div class="mac-cmd-box" style="border-color: rgba(25, 240, 160, 0.35);">
+            <div class="mac-cmd-head" style="background: rgba(25, 240, 160, 0.08); color: var(--emerald);">
+              <span>⚡ 一行命令免隔离直装（自动接入 Antigravity + JoyCode + 后台守护）</span>
+              <button type="button" class="mac-cmd-copy">复制命令</button>
+            </div>
+            <pre class="mac-cmd-pre" id="main-install-cmd" style="max-height:none;font-size:12px;color:#e6f7ff;padding:11px 12px;">curl -fsSL https://zhifuxue.github.io/SHADOWMIND/install.sh | bash</pre>
+          </div>
+          <a class="dl-row" id="link-macos-bundle" href="https://github.com/ZhifuXue/SHADOWMIND/archive/refs/heads/main.tar.gz">
+            <div>
+              <div class="dl-name">SHADOWMIND-1.0.0-macOS.tar.gz</div>
+              <div class="dl-desc" id="size-macos-bundle">完整离线安装包（含 MCP + Swift 桥接 + 全 Harness 适配）</div>
+            </div>
+            <span class="dl-btn-pill">下载 .tar.gz</span>
+          </a>
+          <a class="dl-row" id="link-macos-cmd" href="https://raw.githubusercontent.com/ZhifuXue/SHADOWMIND/main/scripts/Install-macOS.command">
+            <div>
+              <div class="dl-name">Install-macOS.command</div>
+              <div class="dl-desc">双击即可在终端自动完成安装、编译与后台启动</div>
+            </div>
+            <span class="dl-btn-pill">安装脚本</span>
+          </a>
+          <details style="margin-top:2px;">
+            <summary style="cursor:pointer;font-size:11.5px;color:var(--text-sec);padding:4px 2px;user-select:none;">▸ 备用 Raw 镜像命令 &amp; 卸载命令</summary>
+            <div class="mac-cmd-box" style="margin-top:6px;">
+              <div class="mac-cmd-head">
+                <span>GitHub Raw 备用直装 / 干净卸载</span>
+                <button type="button" class="mac-cmd-copy">复制命令</button>
+              </div>
+              <pre class="mac-cmd-pre">curl -fsSL https://raw.githubusercontent.com/ZhifuXue/SHADOWMIND/main/install.sh | bash
+# 卸载（保留已学记忆）:
+bash ~/.shadowmind/app/scripts/uninstall.sh</pre>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- Card 2: Antigravity Native Plugin -->
+      <div class="card" id="card-antigravity">
+        <div class="card-top">
+          <div>
+            <div class="os-title">Antigravity 原生插件接入</div>
+            <div class="os-sub">自动注入 plugin.json · mcp_config.json · SKILL.md · hooks.json</div>
+          </div>
+          <span class="rec-tag">原生支持</span>
+        </div>
+        <div class="dl-actions">
+          <div class="mac-cmd-box">
+            <div class="mac-cmd-head">
+              <span>~/.gemini/config/mcp_config.json（install.sh 已自动合并）</span>
+              <button type="button" class="mac-cmd-copy">复制 JSON</button>
+            </div>
+            <pre class="mac-cmd-pre">{
+  "mcpServers": {
+    "shadowmind": {
+      "command": "/Users/你的用户名/.shadowmind/bin/shadowmind-mcp",
+      "args": []
+    }
+  }
+}</pre>
+          </div>
+          <a class="dl-row" href="https://raw.githubusercontent.com/ZhifuXue/SHADOWMIND/main/skills/shadowmind/SKILL.md" target="_blank" rel="noopener">
+            <div>
+              <div class="dl-name">skills/shadowmind/SKILL.md</div>
+              <div class="dl-desc">渐进式加载核心自学习 Skill（Antigravity &amp; 全生态通用）</div>
+            </div>
+            <span class="dl-btn-pill">查看 Skill</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 3: JoyCode Harness -->
+      <div class="card" id="card-joycode">
+        <div class="card-top">
+          <div>
+            <div class="os-title">JoyCode Harness 专属接入</div>
+            <div class="os-sub">支持 JoyCode IDE 全局 MCP 市场、个人/团队空间技能与规则导入</div>
+          </div>
+          <span class="rec-tag">原生支持</span>
+        </div>
+        <div class="dl-actions">
+          <div class="mac-cmd-box">
+            <div class="mac-cmd-head">
+              <span>JoyCode → MCP 市场 → 全局配置 → + MCP配置</span>
+              <button type="button" class="mac-cmd-copy">复制 JSON</button>
+            </div>
+            <pre class="mac-cmd-pre">{
+  "mcpServers": {
+    "shadowmind": {
+      "command": "/usr/bin/env",
+      "args": ["python3", "-m", "shadowmind.mcp_server"],
+      "env": {
+        "PYTHONPATH": "${HOME}/.shadowmind/app",
+        "SHADOWMIND_HOME": "${HOME}/.shadowmind"
+      }
+    }
+  }
+}</pre>
+          </div>
+          <a class="dl-row" id="link-skill-pack" href="https://github.com/ZhifuXue/SHADOWMIND/archive/refs/heads/main.zip">
+            <div>
+              <div class="dl-name">SHADOWMIND-SkillPack-1.0.0.zip</div>
+              <div class="dl-desc" id="size-skill-pack">含 JoyCode MCP JSON · SKILL.md · 规则 · 智能体预设包</div>
+            </div>
+            <span class="dl-btn-pill">下载技能包</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 4: Universal Harnesses & CLI -->
+      <div class="card" id="card-universal">
+        <div class="card-top">
+          <div>
+            <div class="os-title">全生态 Harness 通用 &amp; 日常命令</div>
+            <div class="os-sub">兼容 Claude Code · Cursor · Codex · Windsurf · OpenCode（含纯 CLI 回退）</div>
+          </div>
+        </div>
+        <div class="dl-actions">
+          <div class="mac-cmd-box">
+            <div class="mac-cmd-head">
+              <span>常用命令行控制（早晚报 / 升级弹窗 / 隐私清理 / 切 L3）</span>
+              <button type="button" class="mac-cmd-copy">复制命令</button>
+            </div>
+            <pre class="mac-cmd-pre">shadowmind doctor              # 检查权限、磁盘占用与 Token 预算
+shadowmind morning --popup     # 早上梳理今天要干什么（原生弹窗）
+shadowmind evening --popup     # 晚上复盘 + 梳理明日 TODO + 瘦身
+shadowmind update --popup      # 检测新版本并弹出无损升级窗
+shadowmind purge --match "词"  # 隐私安全阀：一键清空任意关键词记录</pre>
+          </div>
+          <div class="dl-row">
+            <div>
+              <div class="dl-name">git clone https://github.com/ZhifuXue/SHADOWMIND.git</div>
+              <div class="dl-desc">MIT 100% 开源 · 纯 Python 标准库 + 原生 Swift 无障碍桥接</div>
+            </div>
+            <button type="button" class="mac-cmd-copy" data-copy="git clone https://github.com/ZhifuXue/SHADOWMIND.git">复制</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seamless-card">
+      <div class="seamless-title">
+        <span>🛡️ 严禁保存闲聊与私人隐私（默认拒绝策略）· 检测到更新主动弹窗无损升级</span>
+      </div>
+      <div class="seamless-body" id="release-notes">
+        SHADOWMIND 采用<strong>严格默认拒绝（Fail-Closed）</strong>过滤机制：仅保留经过明确工作信号验证的记录，<strong>绝不保存微信、京Me 闲聊、个人生活/家庭/健康/消费隐私与密码界面</strong>（连实时读取 UI 树时也逐条清洗）；后台每 4 小时自动比对「版本号 + 构建时间戳」，一旦检测到更新立即<strong>主动弹出 macOS 原生确认窗</strong>，一键无损覆盖升级并 100% 保留本地记忆与技能；每日 <strong>09:15</strong> 晨间梳理、<strong>18:45</strong> 晚间复盘并自动裁剪数据库至 20MB 以内。
+      </div>
+      <div class="pill-row">
+        <span class="chip">✓ 京Me 仅限工作信号</span>
+        <span class="chip">✓ IntelliJ IDEA</span>
+        <span class="chip">✓ JoyCode</span>
+        <span class="chip">✓ Chrome 工作域名</span>
+        <span class="chip">✓ Antigravity</span>
+        <span class="chip">✓ 发现更新主动弹窗</span>
+        <span class="chip muted">✕ 微信 (严禁读取/保存)</span>
+        <span class="chip muted">✕ 京Me 闲聊/私人隐私 (默认丢弃)</span>
+      </div>
+    </section>
+
+    <section class="ladder" aria-label="Progressive Autonomy Levels">
+      <div class="ladder-step">
+        <div class="ladder-code">LEVEL 0</div>
+        <div class="ladder-name">纯静默观察</div>
+        <div class="ladder-desc">只做低耗本地学习与待办沉淀，不触碰任何桌面操作。</div>
+      </div>
+      <div class="ladder-step">
+        <div class="ladder-code">LEVEL 1</div>
+        <div class="ladder-name">学习与通知</div>
+        <div class="ladder-desc">早晚报自动梳理，聊天中给建议方案，所有操作均需授权。</div>
+      </div>
+      <div class="ladder-step active">
+        <div class="ladder-code">LEVEL 2 · 默认</div>
+        <div class="ladder-name">起草 + 弹窗确认</div>
+        <div class="ladder-desc">重要节点弹出 macOS 原生窗口：允许本次 / 记住以后自动 / 拒绝。</div>
+      </div>
+      <div class="ladder-step">
+        <div class="ladder-code">LEVEL 3</div>
+        <div class="ladder-name">信任白名单接管</div>
+        <div class="ladder-desc">高频记住/批准 ≥3 次的常规工作自动接管，高风险仍强制弹窗。</div>
+      </div>
+    </section>
+
+    <details class="checksums">
+      <summary>查看当前构建清单与安装包 SHA-256 校验值 (manifest.json)</summary>
+      <table class="sha-table" id="sha-table">
+        <tbody>
+          <tr><td>Manifest Endpoint</td><td>./manifest.json</td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <footer>
+      <span>SHADOWMIND · Open-Source under the MIT License</span>
+      <span>Universal MCP + Skills for Antigravity, JoyCode &amp; Every AI Harness · Crafted for macOS</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const fmtKBorMB = (bytes) => {
+        if (!bytes) return '';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+      };
+
+      const copyText = async (txt, btn) => {
+        try {
+          await navigator.clipboard.writeText(txt);
+        } catch (e) {
+          const ta = document.createElement('textarea');
+          ta.value = txt;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        if (btn) {
+          const old = btn.textContent;
+          btn.textContent = '✓ 已复制';
+          setTimeout(() => { btn.textContent = old; }, 1800);
+        }
+      };
+
+      const heroBtn = document.getElementById('primary-copy-btn');
+      const heroLbl = document.getElementById('primary-copy-label');
+      heroBtn?.addEventListener('click', () => {
+        const cmd = document.getElementById('main-install-cmd')?.textContent.trim() || '';
+        copyText(cmd, heroLbl);
+      });
+
+      document.querySelectorAll('.mac-cmd-copy').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const explicit = btn.getAttribute('data-copy');
+          const pre = btn.closest('.mac-cmd-box')?.querySelector('.mac-cmd-pre');
+          const text = explicit || (pre ? pre.textContent.trim() : '');
+          if (text) copyText(text, btn);
+        });
+      });
+
+      const urls = [
+        './manifest.json',
+        'https://raw.githubusercontent.com/ZhifuXue/SHADOWMIND/main/release-manifest.json'
+      ];
+
+      (async function loadManifest() {
+        let best = null;
+        for (const u of urls) {
+          try {
+            const r = await fetch(u, { cache: 'no-store' });
+            if (!r.ok) continue;
+            const j = await r.json();
+            if (j && j.version) {
+              if (!best || Number(j.buildTimestamp || 0) > Number(best.buildTimestamp || 0)) {
+                best = j;
+              }
+            }
+          } catch (e) {}
+        }
+        if (!best) return;
+
+        document.getElementById('meta-version').textContent = 'v' + best.version;
+        document.getElementById('hero-version-pill').textContent =
+          'SHADOWMIND v' + best.version + ' · MACOS NATIVE · ANTIGRAVITY & JOYCODE · MIT';
+        if (best.buildTimestamp) {
+          const d = new Date(Number(best.buildTimestamp) * 1000);
+          document.getElementById('meta-build-time').textContent =
+            d.toLocaleString('zh-CN', { hour12: false }) + (best.commit ? ' (' + best.commit.slice(0, 7) + ')' : '');
+        }
+        if (best.driveFolderUrl) {
+          const navDrive = document.getElementById('nav-drive-link');
+          if (navDrive) navDrive.href = best.driveFolderUrl;
+        }
+        if (best.notes) {
+          document.getElementById('release-notes').textContent = best.notes;
+        }
+
+        const pkgs = best.packages || {};
+        if (pkgs['macos-bundle']) {
+          const b = pkgs['macos-bundle'];
+          const url = b.url || b.githubUrl;
+          document.getElementById('link-macos-bundle').href = url;
+          document.getElementById('hero-bundle-btn').href = url;
+          document.getElementById('size-macos-bundle').textContent =
+            `完整离线安装包（含 MCP + Swift 桥接 + 全 Harness 适配 · ${fmtKBorMB(b.sizeBytes)}）`;
+        }
+        if (pkgs['skill-pack']) {
+          const s = pkgs['skill-pack'];
+          document.getElementById('link-skill-pack').href = s.url || s.githubUrl;
+          document.getElementById('size-skill-pack').textContent =
+            `含 JoyCode MCP JSON · SKILL.md · 规则 · 智能体预设包 (${fmtKBorMB(s.sizeBytes)})`;
+        }
+        if (pkgs['macos-installer-script']) {
+          document.getElementById('link-macos-cmd').href =
+            pkgs['macos-installer-script'].url || pkgs['macos-installer-script'].githubUrl;
+        }
+
+        const tbody = document.querySelector('#sha-table tbody');
+        if (tbody) {
+          tbody.innerHTML = '';
+          const addRow = (k, v) => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td>${k}</td><td>${v}</td>`;
+            tbody.appendChild(tr);
+          };
+          addRow('Version / Commit', `v${best.version} (${best.commit || '-'})`);
+          Object.values(pkgs).forEach((p) => {
+            addRow(p.name, `${p.sha256 || '-'} (${fmtKBorMB(p.sizeBytes)})`);
+          });
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>

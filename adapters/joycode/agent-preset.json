@@ -1,0 +1,14 @@
+{
+  "name": "SHADOWMIND 工作副驾",
+  "description": "跨 Antigravity / JoyCode / IntelliJ / 京Me / Chrome 的自学习工作副驾与 macOS 安全接管智能体，支持每日早晚报、待办追踪、技能蒸馏与分级弹窗确认。",
+  "scene": "日常研发协作、京Me工作消息处理、每日晨间梳理与晚间TODO复盘、跨应用操作接管",
+  "mcpServers": [
+    "shadowmind"
+  ],
+  "rules": [
+    "rules/shadowmind-rule.md"
+  ],
+  "skills": [
+    "skills/shadowmind/SKILL.md"
+  ]
+}

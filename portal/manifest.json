@@ -1,0 +1,41 @@
+{
+  "app": "SHADOWMIND",
+  "version": "1.0.0",
+  "buildTimestamp": 1797605907,
+  "buildTimeISO": "2026-12-18T14:58:27Z",
+  "commit": "dev",
+  "portalUrl": "https://zhifuxue.github.io/SHADOWMIND/",
+  "githubUrl": "https://github.com/ZhifuXue/SHADOWMIND",
+  "driveFolderUrl": "",
+  "preserveUserData": true,
+  "notes": "零依赖纯 Python + 原生 Swift 无障碍桥接；默认拒绝非工作聊天（严禁保存微信/京Me闲聊及私人隐私）；本地 SQLite 上限 <20MB 自动裁剪；每日 09:15 晨间工作梳理与 18:45 晚间 TODO 复盘蒸馏；检测到新版本自动弹出 macOS 原生升级确认窗；内置 L0→L3 渐进接管。",
+  "packages": {
+    "macos-bundle": {
+      "name": "SHADOWMIND-1.0.0-macOS.tar.gz",
+      "fileId": "",
+      "url": "https://github.com/ZhifuXue/SHADOWMIND/archive/refs/heads/main.tar.gz",
+      "githubUrl": "https://github.com/ZhifuXue/SHADOWMIND/archive/refs/heads/main.tar.gz",
+      "driveViewUrl": "",
+      "sizeBytes": 67879,
+      "sha256": "b142798045aff725c1a26f089e722283da19b15a57b4a5bd613a928304e9ef62"
+    },
+    "skill-pack": {
+      "name": "SHADOWMIND-SkillPack-1.0.0.zip",
+      "fileId": "",
+      "url": "https://github.com/ZhifuXue/SHADOWMIND/archive/refs/heads/main.zip",
+      "githubUrl": "https://github.com/ZhifuXue/SHADOWMIND/archive/refs/heads/main.zip",
+      "driveViewUrl": "",
+      "sizeBytes": 27721,
+      "sha256": "13ac8b78ef6ca4941ac05c6fcf43ba9d1f861aed9c1060afef4da0c150602fd2"
+    },
+    "macos-installer-script": {
+      "name": "Install-macOS.command",
+      "fileId": "",
+      "url": "https://raw.githubusercontent.com/ZhifuXue/SHADOWMIND/main/scripts/Install-macOS.command",
+      "githubUrl": "https://raw.githubusercontent.com/ZhifuXue/SHADOWMIND/main/scripts/Install-macOS.command",
+      "driveViewUrl": "",
+      "sizeBytes": 731,
+      "sha256": "8ba0fd11780454eb348cde21cc688f738a3387053ce9304ee6575817958bc5a4"
+    }
+  }
+}

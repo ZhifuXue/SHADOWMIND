@@ -1,0 +1,20 @@
+{
+  "hooks": {
+    "session_start": [
+      {
+        "name": "shadowmind-micro-status",
+        "command": "PYTHONPATH=$HOME/.shadowmind/app python3 -m shadowmind.cli status",
+        "timeout_ms": 2500,
+        "fail_open": true
+      }
+    ],
+    "session_end": [
+      {
+        "name": "shadowmind-compact-check",
+        "command": "PYTHONPATH=$HOME/.shadowmind/app python3 -m shadowmind.cli observe",
+        "timeout_ms": 2500,
+        "fail_open": true
+      }
+    ]
+  }
+}

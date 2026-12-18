@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shadowmind"
+version = "1.0.0"
+description = "Ultra-lightweight macOS self-learning desktop observer, progressive autopilot & universal MCP/Skill plugin for Antigravity, JoyCode, and any AI harness."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+shadowmind = "shadowmind.cli:main"
+shadowmind-mcp = "shadowmind.mcp_server:main"
+shadowmind-daemon = "shadowmind.daemon:main"
+
+[tool.setuptools.packages.find]
+include = ["shadowmind*"]
