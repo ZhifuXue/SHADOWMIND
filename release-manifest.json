@@ -1,9 +1,9 @@
 {
   "app": "SHADOWMIND",
   "version": "1.0.0",
-  "buildTimestamp": 1797606055,
-  "buildTimeISO": "2026-12-18T15:00:55Z",
-  "commit": "4d19b66",
+  "buildTimestamp": 1797606161,
+  "buildTimeISO": "2026-12-18T15:02:41Z",
+  "commit": "6d70caa",
   "portalUrl": "https://zhifuxue.github.io/SHADOWMIND/",
   "githubUrl": "https://github.com/ZhifuXue/SHADOWMIND",
   "driveFolderUrl": "https://drive.google.com/drive/folders/1L46Tl-718PYEVJ3N15cg4sTb9zWs_B_1",
@@ -13,18 +13,18 @@
     "macos-bundle": {
       "name": "SHADOWMIND-1.0.0-macOS.tar.gz",
       "fileId": "1ni2FQ-awFuAyz2lvjXKTmwP3jasQz1w_",
-      "url": "https://github.com/ZhifuXue/SHADOWMIND/releases/download/v1.0.0/SHADOWMIND-1.0.0-macOS.tar.gz",
-      "githubUrl": "https://github.com/ZhifuXue/SHADOWMIND/releases/download/v1.0.0/SHADOWMIND-1.0.0-macOS.tar.gz",
+      "url": "https://zhifuxue.github.io/SHADOWMIND/downloads/SHADOWMIND-1.0.0-macOS.tar.gz",
+      "githubUrl": "https://raw.githubusercontent.com/ZhifuXue/SHADOWMIND/main/docs/downloads/SHADOWMIND-1.0.0-macOS.tar.gz",
       "driveDownloadUrl": "https://drive.usercontent.google.com/download?id=1ni2FQ-awFuAyz2lvjXKTmwP3jasQz1w_&export=download&confirm=t",
       "driveViewUrl": "https://drive.google.com/file/d/1ni2FQ-awFuAyz2lvjXKTmwP3jasQz1w_/view",
-      "sizeBytes": 68111,
-      "sha256": "e124ccf7a08ad7a428ce66d1c71cc437bb55bbe2cf725e78194de4a4776fa16b"
+      "sizeBytes": 68190,
+      "sha256": "08eabd1909fa84cf75f431b9a60fed0d8feaddbc4044074a8cc16000a6470d4a"
     },
     "skill-pack": {
       "name": "SHADOWMIND-SkillPack-1.0.0.zip",
       "fileId": "1kOW9CIse8sRMiMQ6dHOw7i5h_Mdjai4V",
-      "url": "https://github.com/ZhifuXue/SHADOWMIND/releases/download/v1.0.0/SHADOWMIND-SkillPack-1.0.0.zip",
-      "githubUrl": "https://github.com/ZhifuXue/SHADOWMIND/releases/download/v1.0.0/SHADOWMIND-SkillPack-1.0.0.zip",
+      "url": "https://zhifuxue.github.io/SHADOWMIND/downloads/SHADOWMIND-SkillPack-1.0.0.zip",
+      "githubUrl": "https://raw.githubusercontent.com/ZhifuXue/SHADOWMIND/main/docs/downloads/SHADOWMIND-SkillPack-1.0.0.zip",
       "driveDownloadUrl": "https://drive.usercontent.google.com/download?id=1kOW9CIse8sRMiMQ6dHOw7i5h_Mdjai4V&export=download&confirm=t",
       "driveViewUrl": "https://drive.google.com/file/d/1kOW9CIse8sRMiMQ6dHOw7i5h_Mdjai4V/view",
       "sizeBytes": 27983,
@@ -33,8 +33,8 @@
     "macos-installer-script": {
       "name": "Install-macOS.command",
       "fileId": "1-fdUUior60OCMaCkAFStrlhqfLBLf4J3",
-      "url": "https://github.com/ZhifuXue/SHADOWMIND/releases/download/v1.0.0/Install-macOS.command",
-      "githubUrl": "https://github.com/ZhifuXue/SHADOWMIND/releases/download/v1.0.0/Install-macOS.command",
+      "url": "https://zhifuxue.github.io/SHADOWMIND/downloads/Install-macOS.command",
+      "githubUrl": "https://raw.githubusercontent.com/ZhifuXue/SHADOWMIND/main/docs/downloads/Install-macOS.command",
       "driveDownloadUrl": "https://drive.usercontent.google.com/download?id=1-fdUUior60OCMaCkAFStrlhqfLBLf4J3&export=download&confirm=t",
       "driveViewUrl": "https://drive.google.com/file/d/1-fdUUior60OCMaCkAFStrlhqfLBLf4J3/view",
       "sizeBytes": 731,

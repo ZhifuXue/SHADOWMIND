@@ -112,12 +112,17 @@ def main() -> None:
             if fp.exists():
                 zf.write(fp, arcname=f)
 
-    # 3. Copy Install-macOS.command into release
+    # 3. Copy Install-macOS.command into release & mirror all tiny (<100KB) assets into docs/downloads/ for zero-404 GitHub Pages CDN serving
     cmd_dst = RELEASE_DIR / "Install-macOS.command"
     shutil.copy2(ROOT / "scripts" / "Install-macOS.command", cmd_dst)
     os.chmod(cmd_dst, 0o755)
 
-    # 4. Generate manifest.json (Drive IDs filled optionally via env JSON if provided)
+    docs_dl_dir = ROOT / "docs" / "downloads"
+    docs_dl_dir.mkdir(parents=True, exist_ok=True)
+    for asset in (tar_path, skill_zip, cmd_dst):
+        shutil.copy2(asset, docs_dl_dir / asset.name)
+
+    # 4. Generate manifest.json (Drive IDs filled optionally via release/drive-ids.json)
     drive_map = {}
     drive_map_file = RELEASE_DIR / "drive-ids.json"
     if drive_map_file.exists():
@@ -125,13 +130,15 @@ def main() -> None:
 
     drive_folder_id = drive_map.get("folder_id", "")
 
-    def pkg_entry(key: str, path: Path, gh_release_url: str) -> dict:
+    def pkg_entry(key: str, path: Path) -> dict:
         fid = drive_map.get(key, "")
+        pages_url = f"https://zhifuxue.github.io/SHADOWMIND/downloads/{path.name}"
+        raw_url = f"https://raw.githubusercontent.com/ZhifuXue/SHADOWMIND/main/docs/downloads/{path.name}"
         return {
             "name": path.name,
             "fileId": fid,
-            "url": gh_release_url,
-            "githubUrl": gh_release_url,
+            "url": pages_url,
+            "githubUrl": raw_url,
             "driveDownloadUrl": f"https://drive.usercontent.google.com/download?id={fid}&export=download&confirm=t" if fid else "",
             "driveViewUrl": f"https://drive.google.com/file/d/{fid}/view" if fid else "",
             "sizeBytes": path.stat().st_size,
@@ -150,21 +157,9 @@ def main() -> None:
         "preserveUserData": True,
         "notes": "零依赖纯 Python + 原生 Swift 无障碍桥接；默认拒绝非工作聊天（严禁保存微信/京Me闲聊及私人隐私）；本地 SQLite 上限 <20MB 自动裁剪；每日 09:15 晨间工作梳理与 18:45 晚间 TODO 复盘蒸馏；检测到新版本自动弹出 macOS 原生升级确认窗；内置 L0→L3 渐进接管。",
         "packages": {
-            "macos-bundle": pkg_entry(
-                "macos-bundle",
-                tar_path,
-                f"https://github.com/ZhifuXue/SHADOWMIND/releases/download/v{VERSION}/SHADOWMIND-{VERSION}-macOS.tar.gz",
-            ),
-            "skill-pack": pkg_entry(
-                "skill-pack",
-                skill_zip,
-                f"https://github.com/ZhifuXue/SHADOWMIND/releases/download/v{VERSION}/SHADOWMIND-SkillPack-{VERSION}.zip",
-            ),
-            "macos-installer-script": pkg_entry(
-                "macos-installer-script",
-                cmd_dst,
-                f"https://github.com/ZhifuXue/SHADOWMIND/releases/download/v{VERSION}/Install-macOS.command",
-            ),
+            "macos-bundle": pkg_entry("macos-bundle", tar_path),
+            "skill-pack": pkg_entry("skill-pack", skill_zip),
+            "macos-installer-script": pkg_entry("macos-installer-script", cmd_dst),
         },
     }
 
